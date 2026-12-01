@@ -18,10 +18,11 @@ locals {
 }
 
 module "custom_network" {
-  source       = "git::https://github.com/ai-on-gke/common-infra//common/modules/gcp-network"
-  project_id   = var.project_id
-  network_name = local.network_name
-  create_psa   = true
+  source              = "git::https://github.com/ai-on-gke/common-infra//common/modules/gcp-network"
+  project_id          = var.project_id
+  network_name        = local.network_name
+  create_psa          = true
+  psa_deletion_policy = var.psa_deletion_policy
 
   subnets = [
     {
