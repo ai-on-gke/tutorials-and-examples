@@ -91,3 +91,9 @@ variable "metaflow_kubernetes_namespace" {
 variable "metaflow_argo_workflows_sa_name" {
   type = string
 }
+
+variable "psa_deletion_policy" {
+  type        = string
+  description = "ABANDON or DELETE. See psa_deletion_policy in common-infra's gcp-network module."
+  default     = "ABANDON"
+}

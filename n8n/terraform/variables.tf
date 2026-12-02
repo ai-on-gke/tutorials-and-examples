@@ -73,3 +73,9 @@ variable "ollama_service_account_name" {
 variable "ollama_bucket_name" {
   type = string
 }
+
+variable "psa_deletion_policy" {
+  type        = string
+  description = "ABANDON or DELETE. See psa_deletion_policy in common-infra's gcp-network module."
+  default     = "ABANDON"
+}
