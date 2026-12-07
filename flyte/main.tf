@@ -69,6 +69,7 @@ module "infra" {
   create_network            = var.create_network
   network_name              = var.network_name
   subnetwork_name           = var.subnetwork_name
+  psa_deletion_policy       = var.psa_deletion_policy
   cpu_pools                 = var.cpu_pools
   enable_gpu                = var.enable_gpu
   gpu_pools                 = var.gpu_pools

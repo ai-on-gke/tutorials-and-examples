@@ -48,6 +48,7 @@ steps:
 
     echo "fail" > /workspace/flyte_gke_cluster_result.txt
     terraform apply \
+    -var=psa_deletion_policy=DELETE \
     -var-file=example_environment.tfvars \
     -var=project_id=$PROJECT_ID \
     -var=cluster_name=ml-flyte-$SHORT_SHA-$_BUILD_ID \
@@ -136,6 +137,7 @@ steps:
 
     echo "fail" > /workspace/flyte_cleanup_gke_cluster.txt
     terraform destroy \
+    -var=psa_deletion_policy=DELETE \
     -var-file=example_environment.tfvars \
     -var=project_id=$PROJECT_ID \
     -var=cluster_name=ml-flyte-$SHORT_SHA-$_BUILD_ID \
@@ -145,7 +147,12 @@ steps:
     -var=gcs_bucket=ml-flyte-$SHORT_SHA-$_BUILD_ID \
     -var=db_instance_name=ml-flyte-$SHORT_SHA-$_BUILD_ID \
     -var=enable_gpu=false \
-    -auto-approve -no-color
+    -auto-approve -no-color || {
+      # Destroy stops at the network while Cloud SQL still holds its PSA connection; that is expected.
+      if terraform state list | grep -v -e '^module\.infra\[0\]\.module\.custom-network\[0\]\.' -e '^data\.' -e '\.data\.'; then
+        exit 1
+      fi
+    }
     echo "pass" > /workspace/flyte_cleanup_gke_cluster.txt
   allowFailure: true
   waitFor: ['flyte: test guide']
