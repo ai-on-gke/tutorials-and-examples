@@ -105,3 +105,8 @@ variable "cloudsql_database_user" {
   default = "postgres"
 }
 
+variable "psa_deletion_policy" {
+  type        = string
+  description = "ABANDON or DELETE. See psa_deletion_policy in common-infra's gcp-network module."
+  default     = "ABANDON"
+}

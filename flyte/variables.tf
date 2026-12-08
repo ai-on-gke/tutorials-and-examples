@@ -168,6 +168,12 @@ variable "subnetwork_name" {
   description = "Name of the subnetwork where cluster is deployed"
 }
 
+variable "psa_deletion_policy" {
+  type        = string
+  description = "ABANDON or DELETE. See psa_deletion_policy in common-infra's gcp-network module."
+  default     = "ABANDON"
+}
+
 ## GCS variables
 variable "create_gcs_bucket" {
   type        = bool
