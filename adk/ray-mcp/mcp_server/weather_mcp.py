@@ -20,7 +20,7 @@ USER_AGENT = "weather-app/1.0"
 
 # Initialize FastMCP server
 mcp = FastMCP(
-    instance_name="weather_mcp_server",
+    name="weather_mcp_server",
     instructions="This MCP server provides tools to query information about weather.",
     host=MCP_SERVER_HOST,
     port=MCP_SERVER_PORT,
