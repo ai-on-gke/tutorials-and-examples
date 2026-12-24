@@ -38,13 +38,13 @@ config = {
     "llm": {
         "provider": "gemini",
         "config": {
-            "model": "gemini-2.0-flash-001",
+            "model": "gemini-3.6-flash",
         }
     },
     "embedder": {
         "provider": "gemini",
         "config": {
-            "model": "models/text-embedding-004",
+            "model": "models/gemini-embedding-001",
         }
     },
 }
@@ -54,7 +54,7 @@ mem0 = Memory.from_config(config)
 # Define memory function tools
 def search_memory(query: str, user_id: str) -> dict:
     """Search through past conversations and memories"""
-    memories = mem0.search(query, user_id="user")
+    memories = mem0.search(query, filters={"user_id": "user"})
     if memories.get('results', []):
         memory_list = memories['results']
         memory_context = "\n".join([f"- {mem['memory']}" for mem in memory_list])
@@ -76,7 +76,7 @@ save_memory_tool = FunctionTool(func=save_memory)
 # Create agent with memory capabilities
 agent_with_memory = Agent(
     name="agent_with_memory",
-    model = "gemini-2.5-flash",
+    model = "gemini-3.6-flash",
     instruction="""You are a helpful personal assistant with memory capabilities.
     Use the search_memory function to recall past conversations and user preferences.
     Use the save_memory function to store important information about the user.

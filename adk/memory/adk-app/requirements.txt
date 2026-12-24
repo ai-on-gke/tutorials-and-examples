@@ -1,4 +1,6 @@
-google_adk==1.16.0
-mem0ai==0.1.117
+google_adk==1.40.0
+mem0ai==2.2.1
 psycopg2-binary==2.9.10
+asyncpg==0.32.0
+sqlalchemy[asyncio]==2.1.10
 
