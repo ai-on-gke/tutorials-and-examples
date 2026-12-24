@@ -1,4 +1,4 @@
-google_adk==1.40.0
+google_adk==2.17.1
 mem0ai==2.2.1
 psycopg2-binary==2.9.10
 asyncpg==0.32.0

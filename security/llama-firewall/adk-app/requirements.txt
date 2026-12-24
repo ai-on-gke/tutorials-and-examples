@@ -1,5 +1,5 @@
-google_adk==1.40.0
+google_adk==2.17.1
 litellm==1.101.6
 llamafirewall==1.0.3
 huggingface_hub==0.34.4
-torch==2.15.0
+torch==2.16.0
