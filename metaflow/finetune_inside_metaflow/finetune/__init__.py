@@ -105,12 +105,12 @@ lr_scheduler_type = "cosine"
 # Number of training steps (overrides num_train_epochs)
 max_steps = -1
 
-# Ratio of steps for a linear warmup (from 0 to learning rate)
-warmup_ratio = 0.03
+# Steps for a linear warmup (from 0 to learning rate), a value below 1 is a ratio of all steps
+warmup_steps = 0.03
 
 # Group sequences into batches with same length
 # Saves memory and speeds up training considerably
-group_by_length = True
+train_sampling_strategy = "group_by_length"
 
 # Save checkpoint every X updates steps
 save_steps = 0
@@ -172,7 +172,7 @@ model = AutoModelForCausalLM.from_pretrained(
     model_name,
     quantization_config=bnb_config,
     device_map=device_map,
-    torch_dtype=torch.float16,
+    dtype=torch.float16,
 )
 model.config.use_cache = False
 model.config.pretraining_tp = 1
@@ -207,8 +207,8 @@ training_arguments = TrainingArguments(
     bf16=bf16,
     max_grad_norm=max_grad_norm,
     max_steps=max_steps,
-    warmup_ratio=warmup_ratio,
-    group_by_length=group_by_length,
+    warmup_steps=warmup_steps,
+    train_sampling_strategy=train_sampling_strategy,
     lr_scheduler_type=lr_scheduler_type,
 )
 
@@ -233,12 +233,12 @@ def finetune_and_upload_to_hf(new_model):
         model_name,
         low_cpu_mem_usage=True,
         return_dict=True,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
         device_map=device_map,
     )
     model = PeftModel.from_pretrained(base_model, new_model)
     model = model.merge_and_unload()
 
-    model.push_to_hub(new_model, check_pr=True)
+    model.push_to_hub(new_model)
 
-    tokenizer.push_to_hub(new_model, check_pr=True)
+    tokenizer.push_to_hub(new_model)

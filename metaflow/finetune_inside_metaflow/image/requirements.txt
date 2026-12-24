@@ -1,8 +1,8 @@
-accelerate==1.11.0
-bitsandbytes==0.48.1
-datasets==4.2.0
-transformers==4.57.1
-peft==0.17.1
-trl==0.24.0
-torch==2.9.0
-huggingface-hub==0.35.3
+accelerate==1.16.0
+bitsandbytes==0.51.0
+datasets==5.2.0
+transformers==5.27.1
+peft==0.22.0
+trl==1.20.0
+torch==2.15.0
+huggingface-hub==2.8.0

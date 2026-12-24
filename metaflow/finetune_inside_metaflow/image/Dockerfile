@@ -12,18 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM nvidia/cuda:13.4.2-runtime-ubuntu22.04
+FROM nvidia/cuda:13.4.2-runtime-ubuntu24.04
 
 RUN apt-get update && \
-    apt-get -y --no-install-recommends install python3-dev gcc python3-pip git && \
+    apt-get -y --no-install-recommends install python3-dev gcc python3-pip python3-venv git && \
     rm -rf /var/lib/apt/lists/*
 
 ADD requirements.txt /tmp/requirements.txt
 
-RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
+RUN python3 -m venv /opt/venv
+
+ENV PATH="/opt/venv/bin:${PATH}"
+
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 RUN rm /tmp/requirements.txt
-
-RUN ln -s /usr/bin/python3 /usr/local/bin/python
 
 ENV PYTHONUNBUFFERED=1
