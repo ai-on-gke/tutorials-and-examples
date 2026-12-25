@@ -15,7 +15,7 @@
 # to build, run `gcloud builds submit --config cloudbuild.yaml .` in directory
 steps:
 - name: 'gcr.io/cloud-builders/docker'
-  args: [ 'pull', 'python:3.9-slim' ]
+  args: [ 'pull', 'python:3.13-slim' ]
 - name: 'gcr.io/cloud-builders/docker'
   args: [ 'build', '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/${_REPO_NAME}/app:latest', '.' ]
 images:
